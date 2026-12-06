@@ -1,0 +1,6 @@
+attempt 03 round 0: 15/15
+attempt 01 round 0: 15/15
+attempt 02 round 0: 15/15
+attempt 04 round 0: 15/15
+attempt 05 round 0: 15/15
+exit=0
