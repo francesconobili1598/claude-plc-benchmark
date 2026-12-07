@@ -39,6 +39,21 @@ MUTANTS = {2: [
     ("full reject bin ignored", "avail := NOT Reject_Full;", "avail := TRUE;"),
     ("scan results only taken while running", "IF Scan_Done THEN", "IF Scan_Done AND running THEN"),
     ("Reset accepted with the robot still in the zone", "AND NOT Robot_Fault AND NOT Robot_In_Zone", "AND NOT Robot_Fault"),
+], 3: [
+    ("boxes not held at Zone 3 for weighing", "AND NOT M_Z4_Occ AND M_Z3_Weighed THEN", "AND NOT M_Z4_Occ THEN"),
+    ("weight result not carried to Zone 4", "    M_Z4_Under := M_Z3_Under;", "    M_Z4_Under := FALSE;"),
+    ("no checkweigher fault", "T_Scale(IN := M_Auto_Run AND PE_Zone3 AND NOT Zone3_Run AND NOT M_Z3_Weighed, PT := T#2s);",
+     "T_Scale(IN := FALSE, PT := T#2s);"),
+    ("weight results only taken while running", "IF Weigh_Done THEN", "IF Weigh_Done AND M_Auto_Run THEN"),
+    ("weight result applied to the box waiting at Zone 4, not the box being weighed",
+     "    M_Z3_Under := NOT Weight_OK;", "    M_Z3_Under := NOT Weight_OK;\n    M_Z4_Under := NOT Weight_OK;"),
+    ("Count_Underweight never counts", "        Count_Underweight := Count_Underweight + 1;", "        Count_Underweight := Count_Underweight;"),
+    ("underweight boxes also counted as rerouted", "        Count_Underweight := Count_Underweight + 1;",
+     "        Count_Underweight := Count_Underweight + 1;\n        Count_Rerouted := Count_Rerouted + 1;"),
+    ("regression: merge always prefers infeed A", "R_Merge := 3 - R_MergeLast;", "R_Merge := 1;"),
+    ("regression: lane 1 runs with the robot in the zone", "Lane1_Run := M_Auto_Run AND NOT Robot_In_Zone;", "Lane1_Run := M_Auto_Run;"),
+    ("regression: Zone 4 counted empty as soon as the box leaves its eye",
+     "    M_Z4_Rel := FALSE;\n    M_Z4_Out := TRUE;", "    M_Z4_Rel := FALSE;\n    M_Z4_Occ := FALSE;"),
 ]}
 
 
