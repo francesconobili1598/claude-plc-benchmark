@@ -21,7 +21,7 @@ using namespace strucpp;
 static const long long SCAN_NS = 10000000LL;
 
 struct Soak {
-    SIM_CELLRIG rig;
+    ZZSIM_CELLRIG rig;
     std::mt19937 rng;
     int boxes_total = 0, spawned = 0;
     long long scans = 0;

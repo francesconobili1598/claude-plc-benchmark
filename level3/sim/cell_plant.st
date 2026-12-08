@@ -13,7 +13,7 @@
    Checkweigher: a box standing still at PE_Zone3 (Zone 3 stopped) for 0.5 s is weighed: Weigh_Done for one
    scan with Weight_OK. Feed codes: 0, 1, 2 = barcode (no read, lane 1, lane 2); add 10 for an underweight box. *)
 
-TYPE Cell_Box :
+TYPE ZZSim_Box :
 STRUCT
     active : BOOL;
     dest : INT;          (* true destination: 0 = no read, 1 = lane 1, 2 = lane 2 *)
@@ -33,7 +33,7 @@ STRUCT
 END_STRUCT;
 END_TYPE
 
-FUNCTION_BLOCK Sim_CellPlant
+FUNCTION_BLOCK ZZSim_CellPlant
 VAR_INPUT
     InfeedA_Run : BOOL;
     InfeedB_Run : BOOL;
@@ -126,7 +126,7 @@ VAR_OUTPUT
     robot_state : INT;
 END_VAR
 VAR
-    boxes : ARRAY[1..40] OF Cell_Box;
+    boxes : ARRAY[1..40] OF ZZSim_Box;
     i : INT;
     j : INT;
     k : INT;
@@ -550,6 +550,9 @@ IF ext THEN
         weigh_box := best;
         weigh_t := 1;
     END_IF;
+    IF inj_scale_dead THEN
+        weigh_t := 0;                (* a dead scale starts again from zero once repaired *)
+    END_IF;
     IF (weigh_t >= 50) AND NOT inj_scale_dead THEN
         boxes[best].weighed := TRUE;
         Weigh_Done := TRUE;
@@ -676,7 +679,7 @@ END_FUNCTION_BLOCK
 
 (* Test rig: wires the plant to the program under test, feeds boxes into both infeeds, and exposes
    the operator panel in plain positive logic (TRUE = pressed / open / manual). One call = one scan. *)
-FUNCTION_BLOCK Sim_CellRig
+FUNCTION_BLOCK ZZSim_CellRig
 VAR_INPUT
     start_pressed : BOOL;
     stop_pressed : BOOL;
@@ -714,7 +717,7 @@ VAR_OUTPUT
     fedB : INT;
 END_VAR
 VAR
-    plant : Sim_CellPlant;
+    plant : ZZSim_CellPlant;
     ctrl : CellControl;
     spawnA : BOOL;
     spawnB : BOOL;

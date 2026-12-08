@@ -76,6 +76,7 @@ VAR
     rej_prev : BOOL;
     done_prev : BOOL;
     entry_prev : BOOL;
+    lane1_prev : BOOL;           (* Lane1_Run in the last scan *)
     z4_leaving : BOOL;           (* Zone 4's last box is on the sorter but not yet past PE_Sorter_Entry *)
     t_horn : TON;
     (* merge and zones *)
@@ -240,7 +241,7 @@ IF t_noread.Q AND NOT z4_known THEN
 END_IF;
 
 (* ---------------- lane 1 full ---------------- *)
-t_lane1(IN := PE_Lane1_Entry, PT := T#2s);
+t_lane1(IN := PE_Lane1_Entry AND lane1_prev, PT := T#2s);
 lane1_full := t_lane1.Q;
 
 (* ---------------- sorter tracking: eyes on the sorter ---------------- *)
@@ -525,4 +526,5 @@ p2_prev := PE_Pusher2;
 rej_prev := PE_Reject;
 done_prev := Robot_Pick_Done;
 entry_prev := PE_Sorter_Entry;
+lane1_prev := Lane1_Run;
 END_FUNCTION_BLOCK

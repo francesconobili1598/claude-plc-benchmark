@@ -73,9 +73,9 @@ Boxes arrive on two infeed conveyors, merge onto one line, queue in a four-zone 
 
 `Machine_State`: 0 = STOPPED, 1 = STARTING, 2 = RUNNING, 3 = STOPPING, 4 = FAULTED, 5 = MANUAL.
 
-1. **Power-up**: STOPPED (MANUAL if the key switch is on manual) with every output off except the amber lamp. A Start button that is already held down at power-up must not start the cell: the operator has to release it and press it again.
-2. **STOPPED → STARTING**: on a press of Start (rising edge), only if the key switch is on automatic, no fault is latched, Stop is not pressed, the e-stop is healthy and both guards are closed. STARTING sounds the `Horn` for 3 s while nothing moves, then the cell goes to RUNNING and the horn stops.
-3. **Stop**: pressing Stop in STARTING goes straight back to STOPPED (horn off). Pressing Stop in RUNNING goes to STOPPING: every conveyor stops in the same scan, and a push in progress (a pusher valve commanded out, or a pusher not yet back home after a push) completes its stroke out and back. The cell is STOPPED once both pushers are retracted. A new Start is needed.
+1. **Power-up**: STOPPED (MANUAL if the key switch is on manual) with every output off except the amber lamp (and the blue lamp, if the stack-light rules call for it). A Start button that is already held down at power-up must not start the cell: the operator has to release it and press it again.
+2. **STOPPED → STARTING**: on a press of Start (rising edge), only if the key switch is on automatic, no fault is latched, Stop is not pressed, the e-stop is healthy and both guards are closed. The cell enters STARTING and the `Horn` sounds in the same scan Start is pressed. STARTING sounds the horn for 3 s while nothing moves, then the cell goes to RUNNING and the horn stops.
+3. **Stop**: pressing Stop in STARTING goes back to STOPPED in the same scan (horn off in that scan). Pressing Stop in RUNNING goes to STOPPING: every conveyor stops in the same scan, and a push in progress (a pusher valve commanded out, or a pusher not yet back home after a push) completes its stroke out and back. The cell is STOPPED once both pushers are retracted. A new Start is needed.
 4. **Manual mode**: turning the key to manual acts like Stop in STARTING, RUNNING or STOPPING, and the cell goes to MANUAL instead of STOPPED once it has stopped. In STOPPED, turning the key to manual goes to MANUAL. Turning the key back to automatic in MANUAL goes to STOPPED. Start is ignored in MANUAL.
 5. **Jogging** (MANUAL only, no fault latched): while `Jog_PB` is held, run the one conveyor chosen by `Jog_Select` (1 = infeed A, 2 = infeed B, 3 = lane 1) and nothing else; it stops in the same scan `Jog_PB` is released. Lane 1 never jogs while `Robot_In_Zone` is TRUE. Other selector values jog nothing. The zones, the sorter and the pushers never move in MANUAL.
 6. **Tracking survives everything**: stops, manual mode, faults and resets. After the cell restarts, every box still in the cell must end up where it belongs; a box waiting at Zone 4 keeps its scan result; a box waiting at a pusher is still handled there, and a push that was interrupted is completed, before the sorter moves again.
@@ -99,23 +99,23 @@ Boxes arrive on two infeed conveyors, merge onto one line, queue in a four-zone 
     - lane 1: lane 1 is not full (rule 20);
     - lane 2: `Lane2_Full` is FALSE;
     - reject bin: `Reject_Full` is FALSE.
-15. If a box for lane 1 or lane 2 is held at Zone 4 because its lane is full, and its lane stays full for 15 s while the cell is RUNNING (the count starts again after any stop), send it to the reject bin instead: add 1 to `Count_Rerouted`. From then on it waits for the reject bin like a no read.
+15. If a box for lane 1 or lane 2 is held at Zone 4 because its lane is full, and its lane stays full for 15 s while the cell is RUNNING (counted from the moment the box's destination is known, or from the moment its lane became full if that is later; the count starts again after any stop), send it to the reject bin instead: add 1 to `Count_Rerouted`. From then on it waits for the reject bin like a no read.
 
 ### Sorter and pushers
 
 16. In RUNNING the sorter runs, except while it is paused for a push. The sorter never runs unless both pushers are fully retracted.
 17. When a box for lane 1 reaches `PE_Pusher1`, pause the sorter (and so Zone 4) in the same scan. If lane 1 is full, the box is rerouted: it rides on to the reject bin, add 1 to `Count_Rerouted`, and the sorter goes on. Otherwise push it as soon as `PE_Lane1_Entry` is off and `Robot_In_Zone` is FALSE: extend until `Pusher1_Extended`, then let it retract until `Pusher1_Retracted`; then the sorter goes on. If lane 1 becomes full while the box waits at the pusher, reroute it.
-18. When a box for lane 2 reaches `PE_Pusher2`, pause the sorter in the same scan. If `Lane2_Full` is TRUE, the box is rerouted as above. Otherwise push it with pusher 2 in the same way; add 1 to `Count_Lane2` when the pusher reaches `Pusher2_Extended`.
-19. Boxes for the reject bin (no reads and rerouted boxes) ride past both pushers and off the end. Add 1 to `Count_Reject` for every box that drops into the bin (each time `PE_Reject` turns on). Never push a box into a lane that is full.
+18. When a box for lane 2 reaches `PE_Pusher2`, pause the sorter in the same scan. If `Lane2_Full` is TRUE, the box is rerouted as above. Otherwise push it at once: extend until `Pusher2_Extended`, then let it retract until `Pusher2_Retracted`; then the sorter goes on. Add 1 to `Count_Lane2` when the pusher reaches `Pusher2_Extended`.
+19. Boxes for the reject bin (no reads and rerouted boxes) ride past both pushers and off the end. A box that is already on the sorter always goes on to the reject bin, even if the bin has become full meanwhile. Add 1 to `Count_Reject` for every box that drops into the bin (each time `PE_Reject` turns on). Never push a box into a lane that is full.
 
 ### Lane 1 and the robot
 
-20. Lane 1 runs in RUNNING, except while `Robot_In_Zone` is TRUE: then it stops in the same scan. Lane 1 is **full** when `PE_Lane1_Entry` has been on for more than 2 s without a break.
+20. Lane 1 runs in RUNNING, except while `Robot_In_Zone` is TRUE: then it stops in the same scan. Lane 1 is **full** when `PE_Lane1_Entry` has stayed on for more than 2 s while lane 1 was running (the count starts again whenever the eye clears or lane 1 stops).
 21. Handshake: `Box_Ready` is TRUE while the cell is RUNNING, `Robot_Ready` is TRUE, a box is at `PE_Pick`, and `Robot_Pick_Done` is FALSE. The robot answers `Box_Ready` by entering (`Robot_In_Zone` TRUE), taking the box, leaving (`Robot_In_Zone` FALSE), and then setting `Robot_Pick_Done`, which it holds TRUE until it sees `Box_Ready` go FALSE. Add 1 to `Count_Lane1` on every rising edge of `Robot_Pick_Done`, in any machine state.
 
 ### Faults
 
-Any fault latches: every conveyor, both pusher valves, `Box_Ready` and the horn turn off **in the same scan**, the cell goes to FAULTED, the red lamp turns on and `Fault_Code` shows the fault. A latched fault stays until Reset is pressed. Reset is accepted only if the cause is gone: e-stop healthy, both guards closed, no pusher with both end sensors on, `Robot_Fault` FALSE and `Robot_In_Zone` FALSE. After a reset the cell is STOPPED (MANUAL if the key is on manual) and needs a Start.
+Any fault latches: **in the same scan** every conveyor, both pusher valves, `Box_Ready` and the horn turn off, the cell goes to FAULTED, the red lamp turns on and `Fault_Code` shows the fault. A latched fault stays until Reset is pressed. Reset is accepted only if the cause is gone: e-stop healthy, both guards closed, no pusher with both end sensors on, `Robot_Fault` FALSE and `Robot_In_Zone` FALSE. After a reset the cell is STOPPED (MANUAL if the key is on manual) and needs a Start.
 
 | Fault_Code | Fault | Condition |
 |---|---|---|

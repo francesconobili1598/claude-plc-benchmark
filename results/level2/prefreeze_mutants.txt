@@ -1,0 +1,22 @@
+CAUGHT  merge always prefers infeed A: T09
+CAUGHT  a zone releases when the next eye is clear, not when the next zone is empty: T08, T09, T10, T11, T13, T14, T15, T18, T20, T26, T32, T34
+CAUGHT  no warning horn before start: T02, T15
+CAUGHT  Stop lets the conveyors run on while stopping: T15, T16, T29
+CAUGHT  sorter not paused for lane 1 boxes: T05, T08, T10, T13, T14, T15, T18, T20, T23, T26, T28, T32, T34
+CAUGHT  lane 1 runs with the robot in the zone: T05, T08, T10, T14, T15, T18, T20, T26, T28, T32, T34
+MISSED  Box_Ready ignores Robot_Pick_Done: all passed
+CAUGHT  no 15 s reroute: a box waits for a full lane forever: T12, T13
+CAUGHT  reroute at Zone 4 not counted: T12, T13
+MISSED  Zone 4 counted empty as soon as the box leaves its eye: all passed
+CAUGHT  jam timer runs while the zone is stopped: T11, T15, T26, T32
+CAUGHT  pusher valves not dropped on a fault: T23, T24
+CAUGHT  no robot timeout: T28
+MISSED  push into lane 1 without waiting for a clear entry: all passed
+CAUGHT  Count_Reject never counts: T06, T07, T08, T10, T12, T13, T15, T32, T33
+CAUGHT  jog also works in automatic: T30
+CAUGHT  no no-read timeout: T07
+CAUGHT  full reject bin ignored: T33
+CAUGHT  scan results only taken while running: T34
+MISSED  Reset accepted with the robot still in the zone: all passed
+
+16/20 mutants caught

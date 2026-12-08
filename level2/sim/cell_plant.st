@@ -11,7 +11,7 @@
    Boxes are 300 mm long; every belt moves 4 mm per scan; a box is carried by the belt under its middle.
    Pushers: 0.4 s stroke (0.025 per scan), spring return; a push works if the box centre is within +-50 mm. *)
 
-TYPE Cell_Box :
+TYPE ZZSim_Box :
 STRUCT
     active : BOOL;
     dest : INT;          (* true destination: 0 = no read, 1 = lane 1, 2 = lane 2 *)
@@ -28,7 +28,7 @@ STRUCT
 END_STRUCT;
 END_TYPE
 
-FUNCTION_BLOCK Sim_CellPlant
+FUNCTION_BLOCK ZZSim_CellPlant
 VAR_INPUT
     InfeedA_Run : BOOL;
     InfeedB_Run : BOOL;
@@ -116,7 +116,7 @@ VAR_OUTPUT
     robot_state : INT;
 END_VAR
 VAR
-    boxes : ARRAY[1..40] OF Cell_Box;
+    boxes : ARRAY[1..40] OF ZZSim_Box;
     i : INT;
     j : INT;
     k : INT;
@@ -624,7 +624,7 @@ END_FUNCTION_BLOCK
 
 (* Test rig: wires the plant to the program under test, feeds boxes into both infeeds, and exposes
    the operator panel in plain positive logic (TRUE = pressed / open / manual). One call = one scan. *)
-FUNCTION_BLOCK Sim_CellRig
+FUNCTION_BLOCK ZZSim_CellRig
 VAR_INPUT
     start_pressed : BOOL;
     stop_pressed : BOOL;
@@ -661,7 +661,7 @@ VAR_OUTPUT
     fedB : INT;
 END_VAR
 VAR
-    plant : Sim_CellPlant;
+    plant : ZZSim_CellPlant;
     ctrl : CellControl;
     spawnA : BOOL;
     spawnB : BOOL;

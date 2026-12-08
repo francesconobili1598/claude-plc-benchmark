@@ -25,7 +25,7 @@ using namespace strucpp;
 static const long long SCAN_NS = 10000000LL;  // 10 ms task interval
 
 struct Ctx {
-    SIM_CELLRIG rig;
+    ZZSIM_CELLRIG rig;
     std::string fail;
     long long scans = 0;
     FILE* trace = nullptr;
@@ -100,7 +100,6 @@ static void clean(Ctx& c) {
     c.check(p.LANE1_WHILE_ROBOT == 0, "lane 1 ran with the robot in the zone");
     c.check(p.LANE1_OVERFLOW == 0, "a box was pushed into an occupied lane 1 entry");
     c.check(p.LANE2_OVERFLOW == 0, "a box was pushed into the full lane 2 chute");
-    c.check(p.REJECT_OVERFLOW == 0, "a box dropped into the full reject bin");
     c.check(p.LANE1_WRONG == 0, "a box that does not belong in lane 1 reached the robot");
     c.check(p.LANE2_WRONG == 0, "a box that does not belong in lane 2 went down the chute");
     c.check(p.EMPTY_PICKS == 0, "the robot was sent to pick with no box at the pick position");

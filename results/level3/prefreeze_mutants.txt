@@ -1,0 +1,12 @@
+CAUGHT  boxes not held at Zone 3 for weighing: T04, T05, T06, T07, T08, T10, T11, T12, T13, T14, T15, T16, T18, T20, T26, T32, T33, T34, T35, T36, T37, T38, T39, T40, T41, T42, T43, T44
+CAUGHT  weight result not carried to Zone 4: T35, T36, T38, T40, T41, T42, T43, T44
+CAUGHT  no checkweigher fault: T39, T40
+CAUGHT  weight results only taken while running: T40, T41
+CAUGHT  weight result applied to the box waiting at Zone 4, not the box being weighed: T44
+CAUGHT  Count_Underweight never counts: T35, T36, T38, T40, T41, T42, T43, T44
+CAUGHT  underweight boxes also counted as rerouted: T35, T36, T38, T40, T41, T42, T43, T44
+CAUGHT  regression: merge always prefers infeed A: T09
+CAUGHT  regression: lane 1 runs with the robot in the zone: T05, T08, T10, T14, T15, T18, T20, T26, T28, T32, T34, T37, T38, T43
+MISSED  regression: Zone 4 counted empty as soon as the box leaves its eye: all passed
+
+9/10 mutants caught

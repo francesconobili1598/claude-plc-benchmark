@@ -91,6 +91,7 @@ VAR
     M_Z3_Old : BOOL;
     M_Z4_Old : BOOL;
     M_Ent_Old : BOOL;
+    M_L1_Run_Old : BOOL;
     M_P1_Old : BOOL;
     M_P2_Old : BOOL;
     M_Rej_Old : BOOL;
@@ -292,8 +293,8 @@ IF T_NoRead.Q AND NOT M_Scan_OK THEN
     M_Scan_OK := TRUE;
 END_IF;
 
-(* lane 1 full = entry eye covered > 2s *)
-T_L1_Full(IN := PE_Lane1_Entry, PT := T#2s);
+(* lane 1 full = entry eye covered > 2s with lane 1 running *)
+T_L1_Full(IN := PE_Lane1_Entry AND M_L1_Run_Old, PT := T#2s);
 M_L1_Full := T_L1_Full.Q;
 
 (* ============================== SORTER TRACKING ============================== *)
@@ -735,4 +736,5 @@ M_P2_Old := PE_Pusher2;
 M_Rej_Old := PE_Reject;
 M_RbDone_Old := Robot_Pick_Done;
 M_Ent_Old := PE_Sorter_Entry;
+M_L1_Run_Old := Lane1_Run;
 END_FUNCTION_BLOCK
