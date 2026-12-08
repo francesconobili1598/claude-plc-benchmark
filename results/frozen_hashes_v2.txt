@@ -1,0 +1,11 @@
+# SHA-256 of the files as committed at tag v2.0-frozen (LF line endings, from git show)
+4d4fd8ff6c424a62524d56dfeaa4f7a1c7ab939344e753d30e7f2ad353ca24a3  level2/spec/SPEC.md
+12fcbb4cd710dfabf2a81d2ba52551d33972a4456ef2fe2cd7bccd5065d26894  level2/sim/cell_plant.st
+739060c927e967b3a8418497e99f0fadd6698a36a0b33a9e3f74f34017f00044  level2/tests/bench.cpp
+df4e22986778ea03ce5e1817a27dc6c0a53e2918e30ee0a72a4d6dc4ce8c291d  level3/spec/CHANGE_REQUEST.md
+8fa57f0587d230540f40f8d23275bcfc8f06745e1e3dc69d5ca1c3d2bca71b35  level3/legacy/cell_legacy.st
+4ac742a8999ec820a6bc68ca492f62d5a4efc38ab0ca596dd9e80db7ed783478  level3/sim/cell_plant.st
+f218be53ed9ce243784a43ee6397e401e9292e2cb28368e63c6c189b1d740854  level3/tests/bench.cpp
+826bd377c88b5f7ab189447e3de2cd1274fb4b183c5954a97e162ed44ad5ed07  harness/ladder.py
+a59eefb9d1d4c657d3a9f91d91b294915b78cf42a7b5a74f43b9452de11699d7  harness/ladder_claude.py
+b76f4a6735cc303bebf7eaa0ccc9a59d27ade88c897c93ed3f273d520b836f6b  harness/run_claude.py
