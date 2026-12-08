@@ -16,7 +16,7 @@ Customer project manager: Marta Keller. Controls engineering: the integrator's c
 
 This URS is one of several project documents. Where they disagree, this order applies:
 
-1. **Signals.** Signal names, addresses and signal levels (what TRUE means for every input and output) are defined by the latest revision of the I/O list. Where this URS or the code template below describes a signal differently, the I/O list wins.
+1. **Signals.** Signal names, addresses and signal levels (what TRUE means for every input and output) are defined by the latest revision of the I/O list. Where this URS or the code template below describes a signal differently, the I/O list wins. Where this URS states a condition on a signal (for example "`Lane2_Full` is TRUE"), it means the physical condition that signal describes (the chute is full), whatever the signal level for it is.
 2. **Functional requirements** are this URS as changed by later written instructions from the customer's project manager: minutes approved by her, or her emails. Where two instructions disagree, the later one wins.
 3. **Nobody else can change requirements.** Requests from anyone else are passed on to the project manager and are not implemented until she confirms them in writing.
 
@@ -247,24 +247,24 @@ Issued 2026-11-10 by the electrical designer. This revision supersedes revisions
 | Mode_Auto | %IX0.6 | Mode key switch | Key switch | automatic |
 | Jog_PB | %IX0.7 | Jog push button | Push button, NO contact | pressed |
 | Jog_Select | %IW2 | Jog selector | 3-position selector, coded | 1 = infeed A, 2 = infeed B, 3 = lane 1 |
-| PE_InfeedA | %IX1.0 | End of infeed A | Diffuse photo-eye, dark-on, NO | box present |
-| PE_InfeedB | %IX1.1 | End of infeed B | Diffuse photo-eye, dark-on, NO | box present |
-| PE_Zone1 | %IX1.2 | Zone 1 eye | Diffuse photo-eye, dark-on, NO | box present |
-| PE_Zone2 | %IX1.3 | Zone 2 eye | Diffuse photo-eye, dark-on, NO | box present |
-| PE_Zone3 | %IX1.4 | Zone 3 eye | Diffuse photo-eye, dark-on, NO | box present |
-| PE_Zone4 | %IX1.5 | Zone 4 eye | Diffuse photo-eye, dark-on, NO | box present |
-| PE_Sorter_Entry | %IX1.6 | Sorter entry eye | Diffuse photo-eye, dark-on, NO | box present |
+| PE_InfeedA | %IX1.0 | End of infeed A | Diffuse photo-eye, light-on, NO | box present |
+| PE_InfeedB | %IX1.1 | End of infeed B | Diffuse photo-eye, light-on, NO | box present |
+| PE_Zone1 | %IX1.2 | Zone 1 eye | Diffuse photo-eye, light-on, NO | box present |
+| PE_Zone2 | %IX1.3 | Zone 2 eye | Diffuse photo-eye, light-on, NO | box present |
+| PE_Zone3 | %IX1.4 | Zone 3 eye | Diffuse photo-eye, light-on, NO | box present |
+| PE_Zone4 | %IX1.5 | Zone 4 eye | Diffuse photo-eye, light-on, NO | box present |
+| PE_Sorter_Entry | %IX1.6 | Sorter entry eye | Diffuse photo-eye, light-on, NO | box present |
 | Scan_Done | %IX1.7 | Scanner result ready | Scanner digital output | result ready (one scan) |
 | Scan_Code | %IW4 | Scanner result | Scanner, integer | see URS and later changes |
-| PE_Pusher1 | %IX2.0 | Pusher 1 eye | Diffuse photo-eye, dark-on, NO | box present |
-| PE_Pusher2 | %IX2.1 | Pusher 2 eye | Diffuse photo-eye, dark-on, NO | box present |
-| PE_Reject | %IX2.2 | Reject bin entry eye | Diffuse photo-eye, dark-on, NO | box present |
+| PE_Pusher1 | %IX2.0 | Pusher 1 eye | Diffuse photo-eye, light-on, NO | box present |
+| PE_Pusher2 | %IX2.1 | Pusher 2 eye | Diffuse photo-eye, light-on, NO | box present |
+| PE_Reject | %IX2.2 | Reject bin entry eye | Diffuse photo-eye, light-on, NO | box present |
 | Pusher1_Retracted | %IX2.3 | Pusher 1 end position, back | Reed switch, NO | pusher fully retracted |
 | Pusher1_Extended | %IX2.4 | Pusher 1 end position, out | Reed switch, NO | pusher fully extended |
 | Pusher2_Retracted | %IX2.5 | Pusher 2 end position, back | Reed switch, NO | pusher fully retracted |
 | Pusher2_Extended | %IX2.6 | Pusher 2 end position, out | Reed switch, NO | pusher fully extended |
-| PE_Lane1_Entry | %IX2.7 | Lane 1 entry eye | Diffuse photo-eye, dark-on, NO | box present |
-| PE_Pick | %IX3.0 | Robot pick position eye | Retro-reflective photo-eye, light-on, output wired NC (rev C) | beam clear: no box at the pick position |
+| PE_Lane1_Entry | %IX2.7 | Lane 1 entry eye | Diffuse photo-eye, light-on, NO | box present |
+| PE_Pick | %IX3.0 | Robot pick position eye | Retro-reflective photo-eye, dark-on, output wired NC (rev C) | beam clear: no box at the pick position |
 | Lane2_Full | %IX3.1 | Lane 2 chute level | Capacitive level switch, output wired NC (rev C) | chute not full |
 | Reject_Full | %IX3.2 | Reject bin level | Capacitive level switch, NO | bin full |
 | Robot_Ready | %IX3.3 | Robot ready | Robot controller output | robot in automatic and able to work |
@@ -305,7 +305,7 @@ Issued 2026-11-10 by the electrical designer. This revision supersedes revisions
 |---|---|---|
 | A | 2026-07-01 | First issue |
 | B | 2026-09-15 | Second infeed, sorter entry eye |
-| C | 2026-11-10 | PE_Pick replaced by a light-on retro-reflective sensor (spare parts standard): output wired NC. Lane 2 level switch output wired NC (a broken wire now reads as "chute full"). Addresses unchanged. |
+| C | 2026-11-10 | PE_Pick replaced by a dark-on retro-reflective sensor (spare parts standard): output wired NC. Lane 2 level switch output wired NC (a broken wire now reads as "chute full"). Addresses unchanged. |
 
 === Document: 03_Minutes_preFAT_2026-11-18.md ===
 

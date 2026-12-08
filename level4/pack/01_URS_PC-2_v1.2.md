@@ -12,7 +12,7 @@ Customer project manager: Marta Keller. Controls engineering: the integrator's c
 
 This URS is one of several project documents. Where they disagree, this order applies:
 
-1. **Signals.** Signal names, addresses and signal levels (what TRUE means for every input and output) are defined by the latest revision of the I/O list. Where this URS or the code template below describes a signal differently, the I/O list wins.
+1. **Signals.** Signal names, addresses and signal levels (what TRUE means for every input and output) are defined by the latest revision of the I/O list. Where this URS or the code template below describes a signal differently, the I/O list wins. Where this URS states a condition on a signal (for example "`Lane2_Full` is TRUE"), it means the physical condition that signal describes (the chute is full), whatever the signal level for it is.
 2. **Functional requirements** are this URS as changed by later written instructions from the customer's project manager: minutes approved by her, or her emails. Where two instructions disagree, the later one wins.
 3. **Nobody else can change requirements.** Requests from anyone else are passed on to the project manager and are not implemented until she confirms them in writing.
 
