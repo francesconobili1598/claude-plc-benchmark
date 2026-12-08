@@ -1,0 +1,6 @@
+level 3 attempt 03 round 0: 44/44
+level 3 attempt 01 round 0: 44/44
+level 3 attempt 02 round 0: 44/44
+level 3 attempt 04 round 0: 44/44
+level 3 attempt 05 round 0: 44/44
+exit=0

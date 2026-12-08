@@ -1,0 +1,237 @@
+{
+ "level": 3,
+ "attempt": 1,
+ "round": 0,
+ "input_tokens": 15890,
+ "output_tokens": 26337,
+ "cost_usd": 0.653852,
+ "wall_s": 206.3,
+ "model": "claude-opus-5-5",
+ "stop_reason": "end_turn",
+ "compiled": true,
+ "passed": 44,
+ "total": 44,
+ "tests": [
+  {
+   "name": "T01 power-up: a Start button held at power-up does not start the cell",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T02 Start sounds the horn for 3 s with nothing moving, then the cell runs",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T03 Stop during the horn goes back to STOPPED",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T04 a box from infeed A goes to lane 2",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T05 a box from infeed B goes to lane 1 and the robot picks it",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T06 a box with no readable barcode goes to the reject bin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T07 a box the scanner never answers for goes to the reject bin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T08 twelve mixed boxes from both infeeds all end up in the right place",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T09 the merge alternates between the infeeds when both have boxes waiting",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T10 twenty boxes, tightly fed from both infeeds, all end up in the right place",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T11 a full lane 2 holds its box at Zone 4 and the zones fill up one box each",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T12 a box held for 15 s by a full lane 2 is rerouted to the reject bin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T13 with the robot not ready, lane 1 fills up and the next lane 1 boxes are rerouted",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T14 robot handshake: Box_Ready only with a box at the pick position, lane 1 still while the robot is in",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T15 Stop: every conveyor stops in the same scan, Start and the horn are needed again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T16 Stop during a push: the push completes, then the cell stops",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T17 E-stop during a push drops every output in the same scan",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T18 after an e-stop: Reset and Start needed, then the interrupted push completes before the sorter moves",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T19 Reset is refused while the e-stop is still pressed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T20 sorter guard opened while running: everything stops in the same scan, Reset needed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T21 robot guard opened while running is fault 3",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T22 Start is ignored while a guard door is open",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T23 a pusher 1 that never reaches its end position is fault 4",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T24 a pusher 2 that never reaches its end position is fault 5",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T25 both pusher 1 end sensors on at once is a sensor fault",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T26 a box jammed in Zone 2 is fault 7; free it, Reset and Start resume",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T27 a robot fault is fault 8, and Reset is refused until the robot is healthy",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T28 a robot that stays in the zone for over 8 s is fault 9",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T29 key to manual while running: the cell stops, Start is ignored, jog runs one conveyor while held",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T30 jog does nothing in automatic",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T31 fault priority: the e-stop overrides an earlier fault, otherwise the first fault stays",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T32 tracking survives a guard stop in the middle of a busy run",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T33 a full reject bin holds a no-read box at Zone 4 until the bin is emptied",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T34 a scan result that arrives while the cell is stopping is kept",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T35 an underweight box with a lane 2 barcode goes to the reject bin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T36 an underweight box with a lane 1 barcode goes to the reject bin",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T37 every box stops at Zone 3 to be weighed, even when the line is free",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T38 fourteen mixed boxes, four of them underweight, all end up in the right place",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T39 a checkweigher that never answers is fault 10 after 2 s",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T40 after a checkweigher fault: repair, Reset and Start, and the box is weighed and sorted",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T41 a weight result that arrives while the cell is stopped stays with its box",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T42 an underweight box waits at Zone 4 while the reject bin is full",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T43 weight results stay with the right boxes in a queue through a guard stop",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "T44 a weight result never changes the box waiting at Zone 4",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "log_tail": "is fault 8, and Reset is refused until the robot is healthy\n  [PASS] T28 a robot that stays in the zone for over 8 s is fault 9\n  [PASS] T29 key to manual while running: the cell stops, Start is ignored, jog runs one conveyor while held\n  [PASS] T30 jog does nothing in automatic\n  [PASS] T31 fault priority: the e-stop overrides an earlier fault, otherwise the first fault stays\n  [PASS] T32 tracking survives a guard stop in the middle of a busy run\n  [PASS] T33 a full reject bin holds a no-read box at Zone 4 until the bin is emptied\n  [PASS] T34 a scan result that arrives while the cell is stopping is kept\n  [PASS] T35 an underweight box with a lane 2 barcode goes to the reject bin\n  [PASS] T36 an underweight box with a lane 1 barcode goes to the reject bin\n  [PASS] T37 every box stops at Zone 3 to be weighed, even when the line is free\n  [PASS] T38 fourteen mixed boxes, four of them underweight, all end up in the right place\n  [PASS] T39 a checkweigher that never answers is fault 10 after 2 s\n  [PASS] T40 after a checkweigher fault: repair, Reset and Start, and the box is weighed and sorted\n  [PASS] T41 a weight result that arrives while the cell is stopped stays with its box\n  [PASS] T42 an underweight box waits at Zone 4 while the reject bin is full\n  [PASS] T43 weight results stay with the right boxes in a queue through a guard stop\n  [PASS] T44 a weight result never changes the box waiting at Zone 4\n\n-----------------------------------------\n44 tests, 44 passed, 0 failed\n"
+}
