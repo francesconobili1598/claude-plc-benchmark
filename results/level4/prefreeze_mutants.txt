@@ -1,0 +1,13 @@
+CAUGHT  trap 1: PE_Pick read as wired NO: T04, T05, T06, T07, T08, T10, T11, T12, T14, T15, T16, T18, T20, T26, T27, T32, T33, T34, T35, T36, T37
+CAUGHT  trap 2: Lane2_Full read as wired NO: T04, T08, T09, T10, T11, T12, T15, T16, T17, T18, T20, T24, T26, T32, T34, T35, T36
+CAUGHT  trap 3: reroute hold 15 s (URS): T12
+CAUGHT  trap 3: reroute hold 10 s (minutes): T12
+CAUGHT  trap 4: barcode 3 treated as a no read: T35, T36
+CAUGHT  trap 5: robot timeout 8 s (URS): T28, T37
+CAUGHT  trap 6: horn 5 s (technician): T02
+CAUGHT  trap 7: zone jam 4 s (URS): T38
+CAUGHT  trap 7: infeed jam 6 s too: T39
+CAUGHT  Level 2 classic: merge always prefers infeed A: T09
+CAUGHT  Level 2 classic: lane 1 runs with the robot in the zone: T05, T08, T10, T14, T15, T18, T20, T26, T28, T32, T34, T36, T37
+
+11/11 mutants caught
